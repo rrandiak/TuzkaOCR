@@ -300,6 +300,7 @@ class PageProcessor:
         self.config = config
         device_str = config.resolve_device()
         self._device = device_str
+        cuda_opts = config.cuda_provider_options()
 
         layout_path = _models.resolve(config.layout_model)
         ocr_path    = _models.resolve(config.ocr_model)
@@ -313,6 +314,7 @@ class PageProcessor:
             column_split=getattr(config, "column_split", False),
             reading_order=getattr(config, "reading_order", "basic"),
             large_text=getattr(config, "large_text", False),
+            cuda_opts=cuda_opts,
         )
         self.recognizer = create_recognizer(
             str(ocr_path),
@@ -321,6 +323,7 @@ class PageProcessor:
             threads=config.ocr_threads,
             max_width=config.max_width,
             cpu_mem_arena=config.cpu_mem_arena,
+            cuda_opts=cuda_opts,
         )
         self._ocr_model_path = ocr_path
         self._layout_model_path = layout_path
@@ -567,13 +570,13 @@ class PageProcessor:
             if self._role is None:
                 self._role = RoleClassifier(str(_models.resolve(cfg.role_model)),
                                             device=self._device, threads=cfg.ocr_threads,
-                                            cpu_mem_arena=cfg.cpu_mem_arena)
+                                            cpu_mem_arena=cfg.cpu_mem_arena,
+                                            cuda_opts=cfg.cuda_provider_options())
             self._role.classify_blocks(blocks, upright)
 
         if angle:
             _add_space_boxes(blocks)
             blocks = _map_blocks_back(blocks, img_w, img_h, angle)
-
         return (img_h, img_w, blocks, float(chosen["mean_conf"]),
                 chosen.get("img_scale"), orientation_meta)
 
