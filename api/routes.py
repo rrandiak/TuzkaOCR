@@ -434,6 +434,7 @@ async def get_status(job_id: str, request: Request, caller_name: Optional[str] =
         "orientation_classifier_confidence": job.orientation_classifier_confidence,
         "orientation_method": job.orientation_method,
         "error":       job.error,
+        "error_status": job.error_status if job.status == "failed" else None,
     }
 
 
