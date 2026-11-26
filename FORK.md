@@ -1,6 +1,6 @@
 # Why we run TuzkaOCR from a fork
 
-**Fork:** `rrandiak/TuzkaOCR`, branch `fix/cuda-mem-growth` (rebased on upstream v1.10.0)
+**Fork:** `rrandiak/TuzkaOCR`, branch `fix/cuda-mem-growth` (rebased on upstream v1.11.0)
 
 Upstream TuzkaOCR supports only CPU deployment, and it publishes only a CPU image. Its GPU
 build (`Dockerfile.gpu`) runs out of video memory (VRAM) under real workloads, so pages fail.
